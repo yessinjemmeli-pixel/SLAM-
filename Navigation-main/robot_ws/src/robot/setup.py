@@ -18,6 +18,9 @@ setup(
         # 3. Installe tous les fichiers du dossier 'launch' (fichiers .py, .xml)
         # Le glob permet de détecter automatiquement tous les fichiers de lancement
         (os.path.join('share', package_name, 'launch'), glob(os.path.join('launch', '*launch.[pxy][yma]*'))),
+
+        # 4. Trained RL policies (loaded by the rl_controller node)
+        (os.path.join('share', package_name, 'rl'), glob(os.path.join('rl', '*.npz'))),
     ],
     install_requires=['setuptools'],
     entry_points={
@@ -29,6 +32,7 @@ setup(
             'automatic = robot.automatic:main',
             'localization = robot.localization:main',
             'encoders = robot.encoders:main',
+            'rl_controller = robot.rl_controller:main',
         ],
     },
 )
